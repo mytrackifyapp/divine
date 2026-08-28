@@ -93,21 +93,17 @@
   border: 1px dashed var(--base-300);
 }
 
-.anime-text-container .anime-text .word span.keyword.corner::before,
-.anime-text-container .anime-text .word span.keyword.learnings::before,
-.anime-text-container .anime-text .word span.keyword.deploy::before {
+.anime-text-container .anime-text .word span.keyword.startups::before,
+.anime-text-container .anime-text .word span.keyword.venture-capital::before {
   background-color: var(--accent-1);
 }
 
-.anime-text-container .anime-text .word span.keyword.scroll::before,
-.anime-text-container .anime-text .word span.keyword.rhythm::before,
-.anime-text-container .anime-text .word span.keyword.caffeine::before {
+.anime-text-container .anime-text .word span.keyword.building::before,
+.anime-text-container .anime-text .word span.keyword.founders::before {
   background-color: var(--accent-2);
 }
 
-.anime-text-container .anime-text .word span.keyword.archive::before,
-.anime-text-container .anime-text .word span.keyword.detail::before,
-.anime-text-container .anime-text .word span.keyword.messing::before {
+.anime-text-container .anime-text .word span.keyword.investment::before {
   background-color: var(--accent-3);
 }
 

@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
     slideImg.className = "slide-img";
     const img = document.createElement("img");
     img.src = slideData.slideImg;
-    img.alt = "";
+    img.alt = slideData.slideTitle;
 
     img.style.opacity = "0";
 
@@ -69,14 +69,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
     slideImg.appendChild(img);
 
-    const slideHeader = document.createElement("div");
-    slideHeader.className = "slide-header";
+    const slideContent = document.createElement("div");
+    slideContent.className = "slide-content";
+
+    const slideIndexEl = document.createElement("p");
+    slideIndexEl.className = "mono slide-index";
+    slideIndexEl.textContent = `${slideIndex.toString().padStart(2, "0")} / ${totalSlides
+      .toString()
+      .padStart(2, "0")}`;
 
     const slideTitle = document.createElement("div");
     slideTitle.className = "slide-title";
     const h2 = document.createElement("h2");
     h2.textContent = slideData.slideTitle;
     slideTitle.appendChild(h2);
+
+    const slideTags = document.createElement("div");
+    slideTags.className = "slide-tags";
+
+    ["Co Founder", "CTO", ...slideData.slideTags].forEach((tag, index) => {
+      const tagP = document.createElement("p");
+      tagP.className = `mono slide-tag${
+        index < 2 ? " slide-tag-role" : ""
+      }`;
+      tagP.textContent = tag;
+      slideTags.appendChild(tagP);
+    });
 
     const slideDescription = document.createElement("div");
     slideDescription.className = "slide-description";
@@ -88,54 +106,39 @@ document.addEventListener("DOMContentLoaded", () => {
     slideLink.className = "slide-link";
     const a = document.createElement("a");
     a.href = slideData.slideUrl;
-    a.textContent = "View Project";
+    a.textContent = slideData.slideLinkText || "View Project";
+    if (slideData.slideUrl.startsWith("http")) {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
     slideLink.appendChild(a);
 
-    slideHeader.appendChild(slideTitle);
-    slideHeader.appendChild(slideDescription);
-    slideHeader.appendChild(slideLink);
-
-    const slideInfo = document.createElement("div");
-    slideInfo.className = "slide-info";
-
-    const slideTags = document.createElement("div");
-    slideTags.className = "slide-tags";
-    const tagsLabel = document.createElement("p");
-    tagsLabel.className = "mono";
-    tagsLabel.textContent = "Tags";
-    slideTags.appendChild(tagsLabel);
-
-    slideData.slideTags.forEach((tag) => {
-      const tagP = document.createElement("p");
-      tagP.className = "mono";
-      tagP.textContent = tag;
-      slideTags.appendChild(tagP);
-    });
-
-    const slideIndexWrapper = document.createElement("div");
-    slideIndexWrapper.className = "slide-index-wrapper";
-    const slideIndexCopy = document.createElement("p");
-    slideIndexCopy.className = "mono";
-    slideIndexCopy.textContent = slideIndex.toString().padStart(2, "0");
-    const slideIndexSeparator = document.createElement("p");
-    slideIndexSeparator.className = "mono";
-    slideIndexSeparator.textContent = "/";
-    const slidesTotalCount = document.createElement("p");
-    slidesTotalCount.className = "mono";
-    slidesTotalCount.textContent = totalSlides.toString().padStart(2, "0");
-
-    slideIndexWrapper.appendChild(slideIndexCopy);
-    slideIndexWrapper.appendChild(slideIndexSeparator);
-    slideIndexWrapper.appendChild(slidesTotalCount);
-
-    slideInfo.appendChild(slideTags);
-    slideInfo.appendChild(slideIndexWrapper);
+    slideContent.appendChild(slideIndexEl);
+    slideContent.appendChild(slideTitle);
+    slideContent.appendChild(slideTags);
+    slideContent.appendChild(slideDescription);
+    slideContent.appendChild(slideLink);
 
     slide.appendChild(slideImg);
-    slide.appendChild(slideHeader);
-    slide.appendChild(slideInfo);
+    slide.appendChild(slideContent);
 
     return slide;
+  }
+
+  function animateSlideTags(slide, timeline, position = "-=0.75") {
+    const tags = slide.querySelectorAll(".slide-tag");
+    gsap.set(tags, { opacity: 0, y: 12 });
+    timeline.to(
+      tags,
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power4.out",
+        stagger: 0.06,
+      },
+      position
+    );
   }
 
   function splitText(slide) {
@@ -148,7 +151,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    const slideContent = slide.querySelectorAll("p, a");
+    const slideContent = slide.querySelectorAll(
+      ".slide-index, .slide-description p, .slide-link a"
+    );
     slideContent.forEach((element) => {
       SplitText.create(element, {
         type: "lines",
@@ -190,23 +195,9 @@ document.addEventListener("DOMContentLoaded", () => {
       0.5
     );
 
-    const tagsLines = firstSlide.querySelectorAll(".slide-tags .line");
-    const indexLines = firstSlide.querySelectorAll(
-      ".slide-index-wrapper .line"
-    );
+    const indexLines = firstSlide.querySelectorAll(".slide-index .line");
     const descriptionLines = firstSlide.querySelectorAll(
       ".slide-description .line"
-    );
-
-    tl.to(
-      tagsLines,
-      {
-        y: "0%",
-        duration: 1,
-        ease: "power4.out",
-        stagger: 0.1,
-      },
-      "-=0.75"
     );
 
     tl.to(
@@ -217,8 +208,10 @@ document.addEventListener("DOMContentLoaded", () => {
         ease: "power4.out",
         stagger: 0.1,
       },
-      "<"
+      "-=0.75"
     );
+
+    animateSlideTags(firstSlide, tl, "<");
 
     tl.to(
       descriptionLines,
@@ -333,23 +326,9 @@ document.addEventListener("DOMContentLoaded", () => {
             0.75
           );
 
-          const tagsLines = newSlide.querySelectorAll(".slide-tags .line");
-          const indexLines = newSlide.querySelectorAll(
-            ".slide-index-wrapper .line"
-          );
+          const indexLines = newSlide.querySelectorAll(".slide-index .line");
           const descriptionLines = newSlide.querySelectorAll(
             ".slide-description .line"
-          );
-
-          tl.to(
-            tagsLines,
-            {
-              y: "0%",
-              duration: 1,
-              ease: "power4.out",
-              stagger: 0.1,
-            },
-            "-=0.75"
           );
 
           tl.to(
@@ -360,8 +339,10 @@ document.addEventListener("DOMContentLoaded", () => {
               ease: "power4.out",
               stagger: 0.1,
             },
-            "<"
+            "-=0.75"
           );
+
+          animateSlideTags(newSlide, tl, "<");
 
           tl.to(
             descriptionLines,

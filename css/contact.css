@@ -65,9 +65,4 @@
     z-index: 1;
     width: 95%;
   }
-
-  .contact .home-spotlight-bottom-bar p:nth-child(2),
-  .contact .home-spotlight-bottom-bar p:nth-child(3) {
-    display: none;
-  }
 }

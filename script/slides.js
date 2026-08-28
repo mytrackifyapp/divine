@@ -1,35 +1,48 @@
 const slides = [
   {
-    slideTitle: "Brainstorm OS",
+    slideTitle: "Trackify Finance",
     slideDescription:
-      "A concept UI for a neural-thinking workspace. Designed to visualize raw ideas, tangled thoughts, and clean execution — all at once.",
-    slideUrl: "/project",
-    slideTags: ["Web Design", "UI/UX", "Concept UI", "Creative Dev"],
+      "A fintech platform for investors and founders with separate dashboards tailored to each role, finance management, portfolio insights, and AI employees built in.",
+    slideUrl: "https://www.mytrackify.com",
+    slideLinkText: "Visit Site",
+    slideTags: ["Fintech"],
     slideImg: "/work/slider-img-1.jpg",
   },
   {
-    slideTitle: "Orange Room",
+    slideTitle: "Rizflow",
     slideDescription:
-      "A surreal microsite exploring control, uniformity, and digital disconnect. Built with scroll-reactive animations and bold, brutalist layout.",
-    slideUrl: "/project",
-    slideTags: ["Creative Dev", "Scroll UX", "Experimental", "Visual Story"],
+      "Music marketing and community platform for artists with release tools, fan engagement, and growth systems to help creators build audience and momentum.",
+    slideUrl: "https://rizflow.site",
+    slideLinkText: "Visit Site",
+    slideTags: ["Music Tech"],
     slideImg: "/work/slider-img-2.jpg",
   },
   {
-    slideTitle: "Futureschool",
+    slideTitle: "Moodify",
     slideDescription:
-      "A quirky concept for a 60s-style AI education platform. Handcrafted visuals meet structured layouts for a playful learning interface.",
-    slideUrl: "/project",
-    slideTags: ["UI Design", "Theme Concept", "Playful UX", "Frontend"],
+      "Luxury property marketplace to buy and sell premium real estate with curated listings, rich media, and a high-trust experience for discerning buyers and sellers.",
+    slideUrl: "/ventures",
+    slideLinkText: "View Venture",
+    slideTags: ["Proptech"],
     slideImg: "/work/slider-img-3.jpg",
   },
   {
-    slideTitle: "Mindwave Grid",
+    slideTitle: "CarFusion",
     slideDescription:
-      "A visual identity experiment for a VR-based ideation tool. Dynamic grids, floating modules, and warm tones bring structure to wild thinking.",
-    slideUrl: "/project",
-    slideTags: ["VR Design", "Grid System", "Creative Tech", "3D UI"],
+      "The Shopify for car dealers. Shop, buy, and rent vehicles with a branded virtual showroom for every dealership on the platform.",
+    slideUrl: "https://carfusion.site",
+    slideLinkText: "Visit Site",
+    slideTags: ["Autotech"],
     slideImg: "/work/slider-img-4.jpg",
+  },
+  {
+    slideTitle: "Payollar",
+    slideDescription:
+      "Booking and payments for talent. Get booked, get paid, and hire media professionals in one place for creators, agencies, and production teams.",
+    slideUrl: "/ventures",
+    slideLinkText: "View Venture",
+    slideTags: ["Talent Tech"],
+    slideImg: "/work/slider-img-1.jpg",
   },
 ];
 
