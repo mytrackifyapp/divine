@@ -12,18 +12,18 @@ const slides = [
     slideTitle: "Rizflow",
     slideDescription:
       "Music marketing and community platform for artists with release tools, fan engagement, and growth systems to help creators build audience and momentum.",
-    slideUrl: "https://rizflow.site",
+    slideUrl: "https://www.instagram.com/rizflow_app/",
     slideLinkText: "Visit Site",
     slideTags: ["Music Tech"],
     slideImg: "/work/slider-img-2.jpg",
   },
   {
-    slideTitle: "Moodify",
+    slideTitle: "Moodify Inc",
     slideDescription:
-      "Luxury property marketplace to buy and sell premium real estate with curated listings, rich media, and a high-trust experience for discerning buyers and sellers.",
-    slideUrl: "/ventures",
-    slideLinkText: "View Venture",
-    slideTags: ["Proptech"],
+      "Real world asset tokenization project for unlocking liquidity in tangible assets.",
+    slideUrl: "https://moodify.site",
+    slideLinkText: "Visit Site",
+    slideTags: ["RWA"],
     slideImg: "/work/slider-img-3.jpg",
   },
   {
