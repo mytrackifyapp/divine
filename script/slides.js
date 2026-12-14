@@ -27,15 +27,6 @@ const slides = [
     slideImg: "/work/slider-img-3.jpg",
   },
   {
-    slideTitle: "CarFusion",
-    slideDescription:
-      "The Shopify for car dealers. Shop, buy, and rent vehicles with a branded virtual showroom for every dealership on the platform.",
-    slideUrl: "https://carfusion.site",
-    slideLinkText: "Visit Site",
-    slideTags: ["Autotech"],
-    slideImg: "/work/slider-img-4.jpg",
-  },
-  {
     slideTitle: "Payollar",
     slideDescription:
       "Booking and payments for talent. Get booked, get paid, and hire media professionals in one place for creators, agencies, and production teams.",
